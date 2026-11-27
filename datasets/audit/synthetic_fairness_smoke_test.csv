@@ -1,0 +1,11 @@
+evaluation_condition,actual_label,predicted_label
+standard_light,0,0
+standard_light,0,0
+standard_light,0,1
+standard_light,1,1
+standard_light,1,1
+dim_light,0,1
+dim_light,0,0
+dim_light,0,1
+dim_light,1,1
+dim_light,1,0

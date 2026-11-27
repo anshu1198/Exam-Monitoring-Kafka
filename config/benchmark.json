@@ -1,0 +1,14 @@
+{
+  "dataset_path": "datasets/raw/proctoring.csv",
+  "target_column": "label",
+  "test_size": 0.2,
+  "random_state": 42,
+  "classifier": "RandomForestClassifier",
+  "n_estimators": 200,
+  "kafka_bootstrap_servers": "localhost:9092",
+  "events_topic": "exam-events-b",
+  "edge_events_topic": "exam-events-c",
+  "results_topic": "exam-results",
+  "kafka_batch_size": 100,
+  "max_events": 5500
+}

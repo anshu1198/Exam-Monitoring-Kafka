@@ -1,0 +1,6 @@
+{
+  "cpu_core_hour_rate": 0.0,
+  "memory_gb_hour_rate": 0.0,
+  "currency": "INR",
+  "note": "Replace zero values with documented rates for your actual cloud/on-prem environment. Zero means cost estimation is not configured."
+}

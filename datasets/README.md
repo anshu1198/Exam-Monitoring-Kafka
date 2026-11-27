@@ -1,0 +1,1 @@
+Download the recommended Mendeley Data CSV from https://data.mendeley.com/datasets/39xs8th543 and save as `raw/proctoring.csv`. Do not commit the dataset to Git unless its licence and redistribution terms permit it. See root README for dataset limitations and alternative video dataset.

@@ -1,0 +1,11 @@
+numpy>=1.26
+pandas>=2.1
+scikit-learn>=1.4
+kafka-python>=2.0
+psutil>=5.9
+matplotlib>=3.8
+seaborn>=0.13
+fairlearn>=0.10
+pymongo>=4.6
+fastapi>=0.110
+uvicorn[standard]>=0.27
