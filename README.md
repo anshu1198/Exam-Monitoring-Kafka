@@ -591,7 +591,7 @@ Exam-Monitoring-Kafka/
 
 ## Q. Research Team
 
-- **Student / Primary Researcher:** Anshu Shah, Saania Shaik, Anusha Sunnapu, Poojitha Gangula
+- **Student:** Anshu Shah, Saania Shaik, Anusha Sunnapu, Poojitha Gangula
 - **Institution / University:** *SRM University, AP*
 - **Repository:** [https://github.com/anshu1198/Exam-Monitoring-Kafka](https://github.com/anshu1198/Exam-Monitoring-Kafka)
  
