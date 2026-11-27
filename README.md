@@ -591,9 +591,7 @@ Exam-Monitoring-Kafka/
 
 ## Q. Research Team
 
-- **Student / Primary Researcher:** Priyanshu SAMC (`anshu1198`)
-- **Institution / University:** *[Department / University Name Here]*
-- **Project Supervisor:** *[Supervisor Name / Academic Title Here]*
-- **Academic Term:** *Fall 2026 / Academic Year 2026*
+- **Student / Primary Researcher:** Anshu Shah, Saania Shaik, Anusha Sunnapu, Poojitha Gangula
+- **Institution / University:** *SRM University, AP*
 - **Repository:** [https://github.com/anshu1198/Exam-Monitoring-Kafka](https://github.com/anshu1198/Exam-Monitoring-Kafka)
-- **Contact:** `anshu1198@users.noreply.github.com`
+ 
