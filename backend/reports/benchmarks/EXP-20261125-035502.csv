@@ -1,0 +1,4 @@
+pipeline_id,name,fps,mean_latency_ms,p95_latency_ms,p99_latency_ms,throughput_events_per_sec,avg_cpu_percent,peak_memory_mb,data_transferred_kb,accuracy,precision,recall,f1_score,cost_per_1000_events_usd
+pipeline_a_direct,Pipeline A: Direct Baseline,1.86,524.4,811.62,1078.37,0.0,99.59,415.35,13500.0,1.0,0.0,0.0,0.0,
+pipeline_b_kafka,Pipeline B: Kafka Stream Processing,2.22,444.32,580.55,773.28,0.0,99.89,419.36,0.0,1.0,0.0,0.0,0.0,
+pipeline_c_ondevice,Pipeline C: On-Device CV + Kafka Metadata Stream,1.95,508.39,860.81,1417.74,0.0,13.33,475.64,5.53,1.0,0.0,0.0,0.0,

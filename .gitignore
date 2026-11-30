@@ -99,6 +99,21 @@ datasets/raw/*
 !datasets/raw/README.md
 results/proctoring_downloaded.csv
 
+# Large Model Weights (Downloaded automatically via models/download_models.py)
+models/*.onnx
+models/*.pt
+yolov8n.pt
+*.pt
+*.onnx
+
+# Generated Reports & Media
+reports/*.pdf
+reports/*.xlsx
+reports/*.csv
+uploads/students/*
+!uploads/students/.gitkeep
+!uploads/videos/sample_classroom_demo.mp4
+
 # Keep metrics CSV and graphs generated from the study
 !results/metrics/pipeline_runs.csv
 !results/graphs/*.png

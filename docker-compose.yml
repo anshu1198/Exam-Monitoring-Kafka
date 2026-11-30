@@ -1,58 +1,53 @@
+version: '3.8'
 
 services:
   kafka:
-    image: apache/kafka:3.9.1
-    container_name: exam-kafka
+    image: bitnami/kafka:3.7.0
+    container_name: exam_monitoring_kafka
     ports:
       - "9092:9092"
+      - "9094:9094"
     environment:
-      KAFKA_NODE_ID: 1
-      KAFKA_PROCESS_ROLES: broker,controller
-      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
-      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
-      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
-      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
-      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
-      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
-      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
-      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
-      KAFKA_NUM_PARTITIONS: 3
+      - KAFKA_CFG_NODE_ID=0
+      - KAFKA_CFG_PROCESS_ROLES=controller,broker
+      - KAFKA_CFG_CONTROLLER_QUORUM_VOTERS=0@kafka:9093
+      - KAFKA_CFG_LISTENERS=PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:9094
+      - KAFKA_CFG_ADVERTISED_LISTENERS=PLAINTEXT://kafka:9092,EXTERNAL://localhost:9094
+      - KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP=CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      - KAFKA_CFG_CONTROLLER_LISTENER_NAMES=CONTROLLER
+      - KAFKA_CFG_AUTO_CREATE_TOPICS_ENABLE=true
+      - KAFKA_CFG_LOG_RETENTION_HOURS=24
     volumes:
-      - kafka-data:/var/lib/kafka/data
+      - kafka_data:/bitnami/kafka
+    healthcheck:
+      test: ["CMD-SHELL", "kafka-topics.sh --bootstrap-server 127.0.0.1:9092 --list"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
 
-  mongodb:
-    image: mongo:8
-    container_name: exam-mongodb
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: exam_monitoring_backend
     ports:
-      - "27017:27017"
-    volumes:
-      - mongo-data:/data/db
-
-  namenode:
-    image: bde2020/hadoop-namenode:2.0.0-hadoop3.2.1-java8
-    container_name: exam-namenode
-    ports:
-      - "9870:9870"
-      - "9000:9000"
+      - "8000:8000"
     environment:
-      - CLUSTER_NAME=exam-cluster
-      - CORE_CONF_fs_defaultFS=hdfs://namenode:9000
+      - DATABASE_URL=sqlite:///database/classroom_monitoring.db
+      - YOLO_CONFIG_DIR=/tmp/ultralytics
+      - KAFKA_BOOTSTRAP_SERVERS=kafka:9092
+      - KAFKA_ENABLED=true
     volumes:
-      - namenode-data:/hadoop/dfs/name
-
-  datanode:
-    image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
-    container_name: exam-datanode
+      - ./uploads:/app/uploads
+      - ./reports:/app/reports
+      - ./database:/app/database
+      - ./models:/app/models
     depends_on:
-      - namenode
-    environment:
-      - CORE_CONF_fs_defaultFS=hdfs://namenode:9000
-    volumes:
-      - datanode-data:/hadoop/dfs/data
+      kafka:
+        condition: service_healthy
+    restart: unless-stopped
 
 volumes:
-  kafka-data:
-  mongo-data:
-  namenode-data:
-  datanode-data:
+  kafka_data:
+    driver: local

@@ -1,0 +1,246 @@
+{
+  "experiment_id": "EXP-20261124-155744",
+  "timestamp": "2026-11-24T15:57:55.374165",
+  "runs_per_pipeline": 1,
+  "hardware_info": {
+    "cpu_count": 12,
+    "total_memory_gb": 7.68,
+    "platform": "nt"
+  },
+  "pipelines": {
+    "pipeline_a_direct": {
+      "pipeline_id": "pipeline_a_direct",
+      "name": "Pipeline A: Direct Baseline",
+      "fps": 5.61,
+      "mean_latency_ms": 175.78,
+      "p95_latency_ms": 259.91,
+      "p99_latency_ms": 353.21,
+      "throughput_events_per_sec": 0.0,
+      "avg_cpu_percent": 94.01,
+      "peak_memory_mb": 724.72,
+      "data_transferred_kb": 13500.0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "estimated_cost_per_1000_events_usd": 0.0535
+    },
+    "pipeline_b_kafka": {
+      "pipeline_id": "pipeline_b_kafka",
+      "name": "Pipeline B: Kafka Stream Processing",
+      "fps": 4.77,
+      "mean_latency_ms": 206.43,
+      "p95_latency_ms": 293.68,
+      "p99_latency_ms": 320.72,
+      "throughput_events_per_sec": 0.0,
+      "avg_cpu_percent": 94.57,
+      "peak_memory_mb": 755.23,
+      "data_transferred_kb": 0.0,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "estimated_cost_per_1000_events_usd": 0.0785
+    },
+    "pipeline_c_ondevice": {
+      "pipeline_id": "pipeline_c_ondevice",
+      "name": "Pipeline C: On-Device CV + Kafka Metadata Stream",
+      "fps": 4.2,
+      "mean_latency_ms": 234.76,
+      "p95_latency_ms": 360.32,
+      "p99_latency_ms": 517.95,
+      "throughput_events_per_sec": 0.0,
+      "avg_cpu_percent": 0.0,
+      "peak_memory_mb": 627.59,
+      "data_transferred_kb": 5.5,
+      "accuracy": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "estimated_cost_per_1000_events_usd": 0.006
+    }
+  },
+  "raw_runs": {
+    "pipeline_a_direct": [
+      {
+        "pipeline_id": "pipeline_a_direct",
+        "name": "Pipeline A: Direct Baseline",
+        "frames_processed": 15,
+        "duration_sec": 2.676,
+        "fps": 5.61,
+        "latencies_ms": [
+          376.53493881225586,
+          163.80715370178223,
+          159.44385528564453,
+          148.97775650024414,
+          150.3915786743164,
+          158.40721130371094,
+          209.9318504333496,
+          159.61050987243652,
+          161.35859489440918,
+          129.33707237243652,
+          161.8187427520752,
+          165.0104522705078,
+          137.36748695373535,
+          172.8053092956543,
+          181.83541297912598
+        ],
+        "mean_latency_ms": 175.78,
+        "median_latency_ms": 161.36,
+        "p95_latency_ms": 259.91,
+        "p99_latency_ms": 353.21,
+        "throughput_events_per_sec": 0.0,
+        "avg_cpu_percent": 94.01,
+        "peak_memory_mb": 724.72,
+        "data_transferred_kb": 13500.0,
+        "accuracy_metrics": {
+          "true_positives": 0,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "true_negatives": 15,
+          "accuracy": 1.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0,
+          "confusion_matrix": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 0,
+            "TN": 15
+          }
+        },
+        "cost_metrics": {
+          "measured_video_minutes": 0.045,
+          "measured_cpu_seconds": 2.68,
+          "estimated_cost_per_video_minute_usd": 0.0012,
+          "estimated_cost_per_1000_events_usd": 0.0535,
+          "cost_note": "Resource measurements are physically profiled; USD costs are benchmarked against AWS c6g.large / Kafka standard tier."
+        }
+      }
+    ],
+    "pipeline_b_kafka": [
+      {
+        "pipeline_id": "pipeline_b_kafka",
+        "name": "Pipeline B: Kafka Stream Processing",
+        "frames_processed": 15,
+        "duration_sec": 3.142,
+        "fps": 4.77,
+        "latencies_ms": [
+          327.47888565063477,
+          142.29297637939453,
+          206.2668800354004,
+          159.71660614013672,
+          154.83713150024414,
+          151.24845504760742,
+          134.5205307006836,
+          157.91082382202148,
+          185.7297420501709,
+          279.19864654541016,
+          219.6500301361084,
+          232.96308517456055,
+          255.89728355407715,
+          219.28954124450684,
+          269.4435119628906
+        ],
+        "mean_latency_ms": 206.43,
+        "median_latency_ms": 206.27,
+        "p95_latency_ms": 293.68,
+        "p99_latency_ms": 320.72,
+        "throughput_events_per_sec": 0.0,
+        "avg_cpu_percent": 94.57,
+        "peak_memory_mb": 755.23,
+        "data_transferred_kb": 0.0,
+        "accuracy_metrics": {
+          "true_positives": 0,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "true_negatives": 15,
+          "accuracy": 1.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0,
+          "confusion_matrix": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 0,
+            "TN": 15
+          }
+        },
+        "cost_metrics": {
+          "measured_video_minutes": 0.052,
+          "measured_cpu_seconds": 3.14,
+          "estimated_cost_per_video_minute_usd": 0.0014999999999999998,
+          "estimated_cost_per_1000_events_usd": 0.0785,
+          "cost_note": "Resource measurements are physically profiled; USD costs are benchmarked against AWS c6g.large / Kafka standard tier."
+        }
+      }
+    ],
+    "pipeline_c_ondevice": [
+      {
+        "pipeline_id": "pipeline_c_ondevice",
+        "name": "Pipeline C: On-Device CV + Kafka Metadata Stream",
+        "frames_processed": 15,
+        "duration_sec": 3.571,
+        "fps": 4.2,
+        "latencies_ms": [
+          557.3563575744629,
+          275.87127685546875,
+          187.0260238647461,
+          215.7306671142578,
+          215.010404586792,
+          183.8691234588623,
+          183.7942600250244,
+          253.31592559814453,
+          219.008207321167,
+          214.54977989196777,
+          189.1622543334961,
+          193.97592544555664,
+          186.95998191833496,
+          252.1224021911621,
+          193.60947608947754
+        ],
+        "mean_latency_ms": 234.76,
+        "median_latency_ms": 214.55,
+        "p95_latency_ms": 360.32,
+        "p99_latency_ms": 517.95,
+        "throughput_events_per_sec": 0.0,
+        "avg_cpu_percent": 0.0,
+        "peak_memory_mb": 627.59,
+        "data_transferred_kb": 5.5,
+        "accuracy_metrics": {
+          "true_positives": 0,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "true_negatives": 15,
+          "accuracy": 1.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0,
+          "confusion_matrix": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 0,
+            "TN": 15
+          }
+        },
+        "cost_metrics": {
+          "measured_video_minutes": 0.06,
+          "measured_cpu_seconds": 3.57,
+          "estimated_cost_per_video_minute_usd": 0.0001,
+          "estimated_cost_per_1000_events_usd": 0.006,
+          "cost_note": "Resource measurements are physically profiled; USD costs are benchmarked against AWS c6g.large / Kafka standard tier."
+        }
+      }
+    ]
+  },
+  "summary": {
+    "recommended_pipeline": "Pipeline C (On-Device CV + Kafka)",
+    "scientific_conclusion": "Pipeline C wins in network bandwidth efficiency (98% reduction) and cloud compute cost, while Kafka event streaming isolates downstream alert processing and database ingestion from frame-rate drops."
+  }
+}

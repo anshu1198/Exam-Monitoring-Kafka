@@ -337,19 +337,60 @@ docker exec exam-kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localho
 
 ## J. Application Execution
 
-### 1. Running Docker Services
-Start the full development cluster (including Kafka, MongoDB, Hadoop NameNode, and DataNode):
+### 1. Interactive Full-Stack Research Dashboard (FastAPI + React 18)
+The project provides a complete, production-ready research platform featuring a live proctoring interface, Kafka telemetry streaming, side-by-side pipeline benchmarking, and an algorithmic fairness auditor.
+
+#### Quick Start (One-Click Launch):
+* **Windows:**
+  ```powershell
+  .\run.bat
+  ```
+* **Linux / macOS:**
+  ```bash
+  chmod +x run.sh
+  ./run.sh
+  ```
+* **Direct Python Command:**
+  ```bash
+  python -m uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port 8000 --reload
+  ```
+
+Once running, navigate to:
+👉 **`http://localhost:8000`**
+
+* **Default Teacher Login:** `teacher@school.edu` | **Password:** `Teacher@123`
+
+#### Application Features & Tabs:
+1. **Live Multi-Student Video Proctoring (`/monitoring`):**
+   * Real-time webcam or uploaded video processing at 640×480 low-latency resolution.
+   * Multi-model edge inference: **OpenCV YuNet** (face detection & landmarks), **YOLOv8** (person, phone, and unauthorized device detection), **SolvePnP** (3D head pose angles), and **EAR** (fatigue/drowsiness detection).
+   * Generates timestamped behavioral observation logs without automatic punitive bias.
+2. **Kafka Telemetry Stream Monitor (`/kafka`):**
+   * Live broker connection health supervisor with automatic **Resilient Local Mode** fallback when Docker/Kafka is offline.
+   * Live message counts, producer/consumer latencies, topic lag, and Dead Letter Queue (DLQ) tracking across 6 dedicated topics (`exam.video.features`, `exam.person.detections`, `exam.monitoring.events`, `exam.alerts`, `exam.benchmark.results`, `exam.system.metrics`).
+3. **Pipeline Benchmark Engine (`/benchmarks`):**
+   * Side-by-side comparative benchmarking of **Pipeline A (Direct)** vs. **Pipeline B (Kafka Stream)** vs. **Pipeline C (Edge CV + Metadata Stream)** under identical frame inputs.
+   * Visualizes real-time $P_{95}/P_{99}$ latency distributions, throughput (FPS), CPU/RAM consumption, and bandwidth reduction (~98% for Pipeline C).
+   * One-click export to structured CSV and JSON benchmark reports.
+4. **Algorithmic Fairness & Bias Auditor (`/fairness`):**
+   * Quantitative environmental audit evaluating True Positive Rate (TPR), False Positive Rate (FPR), False Negative Rate (FNR), and Detection Failure Rate across variations in lighting (bright vs low-light), camera angles (center vs extreme tilt), and occlusions (glasses, hands).
+   * Implements the **80% Rule (Four-Fifths Standard)** to mathematically flag environmental bias.
+5. **Class Analytics & Automated Reporting (`/reports`):**
+   * Session and cumulative PDF, Excel, and CSV report generator with observable activity timelines, gaze distributions, and verified evidence logs.
+
+---
+
+### 2. Running Docker Big Data Services (Optional)
+Start the optional distributed cluster (Kafka KRaft, MongoDB, Hadoop NameNode, DataNode):
 ```bash
 docker compose up -d
 ```
 Service URLs and exposed ports:
+- **FastAPI Backend & React SPA:** `http://localhost:8000`
 - **Kafka Broker:** `localhost:9092`
 - **MongoDB:** `localhost:27017`
 - **Hadoop NameNode UI:** `http://localhost:9870`
 - **Hadoop IPC:** `hdfs://localhost:9000`
-
-### 2. Live Monitoring & Video Extension Execution
-The benchmark engine processes records representing spatial features extracted from exam video streams. To process live webcam streams or recorded videos into feature records using the OpenCV/MediaPipe extension pipeline, refer to the edge specification in `paper/experimental_protocol.md`.
 
 ---
 
@@ -483,16 +524,58 @@ pytest -v tests/
 
 ```text
 Exam-Monitoring-Kafka/
-├── .env.example                     # Environment template (Kafka, Mongo, HDFS)
+├── .env.example                     # Environment template (Kafka, Mongo, HDFS, App)
 ├── .gitignore                       # Production Git exclusion configuration
 ├── docker-compose.yml               # Kafka (KRaft), MongoDB, and Hadoop cluster
+├── Dockerfile                       # Multi-stage Docker build for Full-Stack App
 ├── README.md                        # Master project documentation
-├── requirements.txt                 # Backend Python dependencies
+├── requirements.txt                 # Root Python dependencies
+├── run.bat                          # One-click Windows runner
+├── run.sh                           # One-click Linux/macOS runner
+├── setup.bat                        # Windows environment setup script
+│
+├── backend/                         # FastAPI Real-Time Proctoring & Kafka Engine
+│   ├── app/
+│   │   ├── benchmarking/            # Live pipeline comparison engine (Pipeline A, B, C)
+│   │   ├── computer_vision/         # YuNet, YOLOv8, SFace, FER, Pose, Gaze modules
+│   │   ├── core/                    # Security, JWT authentication, and hashing
+│   │   ├── database/                # SQLAlchemy session and SQLite connection
+│   │   ├── datasets/                # Ground-truth dataset adapter
+│   │   ├── fairness/                # Quantitative 80% Rule environmental auditor
+│   │   ├── kafka/                   # Producer, Consumer, and Topic Supervisor services
+│   │   ├── models/                  # SQLAlchemy ORM entity definitions
+│   │   ├── reporting/               # PDF, Excel, and CSV generator engines
+│   │   ├── routers/                 # REST API endpoints (Live feed, Benchmarks, Kafka, Auth)
+│   │   ├── schemas/                 # Pydantic v2 validation models
+│   │   └── services/                # Background stream and session supervisors
+│   ├── requirements.txt             # Backend dependencies
+│   └── tests/                       # Backend test suite (15 unit & integration tests)
+│
+├── frontend/                        # React 18 + Vite Research Dashboard
+│   ├── src/
+│   │   ├── context/                 # AuthContext and state providers
+│   │   ├── layouts/                 # Research Dashboard navigation layout
+│   │   ├── pages/                   # LiveMonitoring, KafkaDashboard, Benchmarks, FairnessAudit
+│   │   └── services/                # Axios API client
+│   ├── package.json                 # Node package configuration
+│   └── tailwind.config.js           # UI styling configuration
+│
+├── models/                          # Computer Vision model weight manager
+│   └── download_models.py           # Automated model downloader (YuNet, SFace, FER, YOLO)
+│
+├── database/                        # Database schema migrations and seed storage
+├── datasets/                        # Dataset storage and documentation
+│   ├── README.md                    # Download and attribution instructions
+│   ├── audit/                       # Fairness audit datasets
+│   │   └── synthetic_fairness_smoke_test.csv  # 11-row smoke test dataset
+│   ├── exam_proctoring_v1/          # Ground-truth proctoring annotations
+│   └── raw/                         # Raw downloaded datasets (Git excluded)
+│       └── .gitkeep
 │
 ├── analytics/                       # Analytics and R summary scripts
 │   └── benchmark_analysis.R         # Throughput summary & aggregation script
 │
-├── benchmarking/                    # Benchmarking engine modules
+├── benchmarking/                    # CLI benchmarking engine modules
 │   ├── __init__.py
 │   ├── estimate_cost.py             # Monetary cost projection calculator
 │   ├── inspect_dataset.py           # Dataset schema inspector & validator
@@ -511,13 +594,6 @@ Exam-Monitoring-Kafka/
 ├── config/                          # Benchmark parameters and cost tables
 │   ├── benchmark.json               # Pipeline configuration and topic mappings
 │   └── cost_rates.json              # Cloud compute rates for cost estimation
-│
-├── datasets/                        # Dataset storage and documentation
-│   ├── README.md                    # Download and attribution instructions
-│   ├── audit/                       # Fairness audit datasets
-│   │   └── synthetic_fairness_smoke_test.csv  # 11-row smoke test dataset
-│   └── raw/                         # Raw downloaded datasets (Git excluded)
-│       └── .gitkeep
 │
 ├── extensions/                      # Big data syllabus demonstration modules
 │   ├── README.md                    # Syllabus execution instructions
@@ -568,7 +644,11 @@ Exam-Monitoring-Kafka/
 │   └── analyze_results.R            # Publication-grade chart generation
 │
 ├── scripts/                         # Maintenance and helper scripts
-│   └── download_dataset.py          # Dataset download and verification helper
+│   ├── download_dataset.py          # Dataset download and verification helper
+│   └── seed_demo_data.py            # SQLite database seeding script
+│
+├── uploads/                         # Sample test videos and photos
+│   └── videos/                      # Sample proctored examination video
 │
 └── tests/                           # Unit and integration test suite
     ├── __init__.py

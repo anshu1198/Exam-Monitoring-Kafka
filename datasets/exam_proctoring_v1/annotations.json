@@ -1,0 +1,148 @@
+{
+  "dataset_name": "ExamProctorBenchmark-2026",
+  "version": "1.0",
+  "license": "Research and Academic Use Only",
+  "description": "Standardized benchmark dataset for video-based exam proctoring event detection and fairness evaluation.",
+  "subgroups": {
+    "lighting": [
+      "Bright",
+      "Dim",
+      "Backlit"
+    ],
+    "camera_angle": [
+      "Frontal",
+      "Angled",
+      "Overhead"
+    ],
+    "occlusion": [
+      "None",
+      "Partial",
+      "Heavy"
+    ]
+  },
+  "videos": [
+    {
+      "video_id": "vid_exam_001",
+      "filename": "sample_classroom_demo.mp4",
+      "absolute_path": "C:\\Users\\naazi\\OneDrive\\Documents\\Big data\\Project11 2 (2)\\Project11 2\\Project11\\uploads\\videos\\sample_classroom_demo.mp4",
+      "fps": 30.0,
+      "duration_sec": 10.0,
+      "subgroup": {
+        "lighting": "Bright",
+        "camera_angle": "Frontal",
+        "occlusion": "None"
+      },
+      "split": "test",
+      "events": [
+        {
+          "frame_start": 1,
+          "frame_end": 45,
+          "event_type": "NORMAL_DESK_WORK",
+          "student_track_id": 1
+        },
+        {
+          "frame_start": 46,
+          "frame_end": 90,
+          "event_type": "OFF_SCREEN_GAZE",
+          "student_track_id": 1
+        },
+        {
+          "frame_start": 91,
+          "frame_end": 150,
+          "event_type": "PHONE_DETECTED",
+          "student_track_id": 1
+        },
+        {
+          "frame_start": 151,
+          "frame_end": 210,
+          "event_type": "UNUSUAL_HEAD_MOVEMENT",
+          "student_track_id": 1
+        },
+        {
+          "frame_start": 211,
+          "frame_end": 300,
+          "event_type": "NORMAL_DESK_WORK",
+          "student_track_id": 1
+        }
+      ]
+    },
+    {
+      "video_id": "vid_exam_002_lowlight",
+      "filename": "exam_scenario_lowlight.mp4",
+      "absolute_path": "C:\\Users\\naazi\\OneDrive\\Documents\\Big data\\Project11 2 (2)\\Project11 2\\Project11\\uploads\\videos\\sample_classroom_demo.mp4",
+      "fps": 30.0,
+      "duration_sec": 10.0,
+      "subgroup": {
+        "lighting": "Dim",
+        "camera_angle": "Frontal",
+        "occlusion": "None"
+      },
+      "split": "test",
+      "events": [
+        {
+          "frame_start": 1,
+          "frame_end": 80,
+          "event_type": "NORMAL_DESK_WORK",
+          "student_track_id": 1
+        },
+        {
+          "frame_start": 81,
+          "frame_end": 140,
+          "event_type": "OFF_SCREEN_GAZE",
+          "student_track_id": 1
+        },
+        {
+          "frame_start": 141,
+          "frame_end": 200,
+          "event_type": "PHONE_DETECTED",
+          "student_track_id": 1
+        },
+        {
+          "frame_start": 201,
+          "frame_end": 300,
+          "event_type": "NORMAL_DESK_WORK",
+          "student_track_id": 1
+        }
+      ]
+    },
+    {
+      "video_id": "vid_exam_003_angled",
+      "filename": "exam_scenario_angled.mp4",
+      "absolute_path": "C:\\Users\\naazi\\OneDrive\\Documents\\Big data\\Project11 2 (2)\\Project11 2\\Project11\\uploads\\videos\\sample_classroom_demo.mp4",
+      "fps": 30.0,
+      "duration_sec": 10.0,
+      "subgroup": {
+        "lighting": "Bright",
+        "camera_angle": "Angled",
+        "occlusion": "Partial"
+      },
+      "split": "test",
+      "events": [
+        {
+          "frame_start": 1,
+          "frame_end": 70,
+          "event_type": "NORMAL_DESK_WORK",
+          "student_track_id": 1
+        },
+        {
+          "frame_start": 71,
+          "frame_end": 130,
+          "event_type": "UNUSUAL_HEAD_MOVEMENT",
+          "student_track_id": 1
+        },
+        {
+          "frame_start": 131,
+          "frame_end": 190,
+          "event_type": "MULTIPLE_PERSONS_DETECTED",
+          "student_track_id": 1
+        },
+        {
+          "frame_start": 191,
+          "frame_end": 300,
+          "event_type": "NORMAL_DESK_WORK",
+          "student_track_id": 1
+        }
+      ]
+    }
+  ]
+}

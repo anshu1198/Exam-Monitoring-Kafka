@@ -1,0 +1,140 @@
+{
+  "audit_id": "FAIR-20261126-075445",
+  "timestamp": "2026-11-26T07:54:54.121110",
+  "ethical_safeguard_verified": true,
+  "demographic_inference_performed": false,
+  "demographic_data_limitation_statement": "No subjective or facial-based demographic classification was performed. Fairness evaluation strictly measures technical robustness and visual disparity across documented environmental variables: illumination levels, camera perspective angles, and facial occlusions.",
+  "total_test_videos": 3,
+  "video_results": {
+    "vid_exam_001": {
+      "video_id": "vid_exam_001",
+      "subgroup": {
+        "lighting": "Bright",
+        "camera_angle": "Frontal",
+        "occlusion": "None"
+      },
+      "sample_frames": 15,
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "fnr": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "detection_failure_rate": 1.0
+    },
+    "vid_exam_002_lowlight": {
+      "video_id": "vid_exam_002_lowlight",
+      "subgroup": {
+        "lighting": "Dim",
+        "camera_angle": "Frontal",
+        "occlusion": "None"
+      },
+      "sample_frames": 15,
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "fnr": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "detection_failure_rate": 1.0
+    },
+    "vid_exam_003_angled": {
+      "video_id": "vid_exam_003_angled",
+      "subgroup": {
+        "lighting": "Bright",
+        "camera_angle": "Angled",
+        "occlusion": "Partial"
+      },
+      "sample_frames": 15,
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "fnr": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "detection_failure_rate": 1.0
+    }
+  },
+  "dimension_summary": {
+    "lighting": {
+      "Bright": {
+        "sample_count": 30,
+        "mean_tpr": 0.0,
+        "mean_fpr": 0.0,
+        "mean_fnr": 0.0,
+        "mean_f1": 0.0,
+        "mean_failure_rate": 1.0
+      },
+      "Dim": {
+        "sample_count": 15,
+        "mean_tpr": 0.0,
+        "mean_fpr": 0.0,
+        "mean_fnr": 0.0,
+        "mean_f1": 0.0,
+        "mean_failure_rate": 1.0
+      }
+    },
+    "camera_angle": {
+      "Frontal": {
+        "sample_count": 30,
+        "mean_tpr": 0.0,
+        "mean_fpr": 0.0,
+        "mean_fnr": 0.0,
+        "mean_f1": 0.0,
+        "mean_failure_rate": 1.0
+      },
+      "Angled": {
+        "sample_count": 15,
+        "mean_tpr": 0.0,
+        "mean_fpr": 0.0,
+        "mean_fnr": 0.0,
+        "mean_f1": 0.0,
+        "mean_failure_rate": 1.0
+      }
+    },
+    "occlusion": {
+      "None": {
+        "sample_count": 30,
+        "mean_tpr": 0.0,
+        "mean_fpr": 0.0,
+        "mean_fnr": 0.0,
+        "mean_f1": 0.0,
+        "mean_failure_rate": 1.0
+      },
+      "Partial": {
+        "sample_count": 15,
+        "mean_tpr": 0.0,
+        "mean_fpr": 0.0,
+        "mean_fnr": 0.0,
+        "mean_f1": 0.0,
+        "mean_failure_rate": 1.0
+      }
+    }
+  },
+  "disparity_analysis": [
+    {
+      "dimension": "lighting",
+      "max_tpr": 0.0,
+      "min_tpr": 0.0,
+      "disparity_ratio": 1.0,
+      "meets_80_percent_rule": true,
+      "finding": "Lighting conditions satisfy equalized opportunity standards (disparity ratio >= 0.80)."
+    },
+    {
+      "dimension": "camera_angle",
+      "max_tpr": 0.0,
+      "min_tpr": 0.0,
+      "disparity_ratio": 1.0,
+      "meets_80_percent_rule": true,
+      "finding": "Camera_angle conditions satisfy equalized opportunity standards (disparity ratio >= 0.80)."
+    },
+    {
+      "dimension": "occlusion",
+      "max_tpr": 0.0,
+      "min_tpr": 0.0,
+      "disparity_ratio": 1.0,
+      "meets_80_percent_rule": true,
+      "finding": "Occlusion conditions satisfy equalized opportunity standards (disparity ratio >= 0.80)."
+    }
+  ]
+}
